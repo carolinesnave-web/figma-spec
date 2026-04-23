@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cherry — Social Media Template Figma Spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #00C37D;
+    --green-dk: #007A4D;
+    --black: #000000;
+    --white: #FFFFFF;
+    --off: #F4F4F2;
+    --mid: #888888;
+    --light: #EBEBEB;
+    --border: #E0E0DE;
+    --text: #1A1A1A;
+    --text-secondary: #555555;
+    --page: #FAFAF8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--black);
+    padding: 72px 80px 60px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .cover-left { flex: 1; }
+  .cherry-logo {
+    display: inline-flex;
+    align-items: center;
+    background: var(--green);
+    padding: 8px 20px;
+    border-radius: 3px;
+    margin-bottom: 40px;
+  }
+  .cherry-logo span {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--black);
+    letter-spacing: 2px;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 52px;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .cover-sub {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .cover-meta-item .label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    font-weight: 600;
+  }
+  .cover-meta-item .value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+  }
+  .cover-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .version-badge {
+    background: rgba(0,195,125,0.15);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .cover-tag {
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  .section { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .section-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    min-width: 32px;
+  }
+  .section-title {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  /* ── TOKENS ── */
+  .token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .token-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .token-swatch { height: 64px; }
+  .token-body { padding: 14px 16px; }
+  .token-name { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .token-hex  { font-family: 'Courier New', monospace; font-size: 11px; color: var(--mid); margin-bottom: 2px; }
+  .token-role { font-size: 10px; color: var(--mid); font-weight: 300; line-height: 1.4; }
+  .token-pct {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: var(--white);
+  }
+  .type-meta {
+    padding: 20px 20px;
+    border-right: 1px solid var(--border);
+    background: var(--off);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .type-role { font-size: 10px; font-weight: 700; color: var(--green); letter-spacing: 2px; text-transform: uppercase; }
+  .type-spec { font-size: 10px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+  .type-preview { padding: 20px 24px; border-right: 1px solid var(--border); display: flex; align-items: center; }
+  .type-usage { padding: 20px 24px; display: flex; align-items: center; }
+  .type-usage p { font-size: 11px; color: var(--text-secondary); line-height: 1.6; font-weight: 300; }
+
+  .pf-hero   { font-family: 'Playfair Display',Georgia,serif; font-size: 38px; font-weight: 900; font-style: italic; color: var(--black); line-height: 1.1; }
+  .pf-accent { font-family: 'Playfair Display',Georgia,serif; font-size: 22px; font-weight: 400; font-style: italic; color: var(--green-dk); }
+  .pf-pull   { font-family: 'Playfair Display',Georgia,serif; font-size: 15px; font-style: italic; color: var(--mid); }
+  .os-h1     { font-family: 'Open Sans',sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: var(--black); }
+  .os-h2     { font-family: 'Open Sans',sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--black); }
+  .os-caps   { font-family: 'Open Sans',sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--black); }
+  .os-body   { font-family: 'Open Sans',sans-serif; font-size: 12px; font-weight: 300; color: var(--text-secondary); line-height: 1.6; }
+  .os-disc   { font-family: 'Open Sans',sans-serif; font-size: 9px; font-weight: 300; color: var(--mid); letter-spacing: 0.2px; }
+
+  /* ── PAIRING EXAMPLES ── */
+  .pairing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pairing-card {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .pairing-preview {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 20px 20px;
+  }
+  .pairing-label {
+    padding: 12px 16px;
+    background: var(--off);
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--mid);
+  }
+
+  /* ── CANVAS / GRID SPEC ── */
+  .canvas-diagram {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  .canvas-viz {
+    flex-shrink: 0;
+    width: 200px;
+  }
+  .canvas-frame {
+    width: 200px;
+    height: 250px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--off);
+    position: relative;
+    font-size: 9px;
+    color: var(--mid);
+  }
+  .zone {
+    position: absolute;
+    border: 1px dashed;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .zone-photo  { border-color: rgba(0,195,125,0.5); background: rgba(0,195,125,0.06); color: var(--green-dk); }
+  .zone-head   { border-color: rgba(0,0,0,0.2);     background: rgba(0,0,0,0.04);     color: var(--text); }
+  .zone-body   { border-color: rgba(0,0,0,0.15);    background: rgba(0,0,0,0.02);     color: var(--mid); }
+  .zone-logo   { border-color: rgba(0,195,125,0.4); background: rgba(0,195,125,0.08); color: var(--green-dk); }
+  .zone-disc   { border-color: rgba(0,0,0,0.1);     background: transparent;          color: var(--mid); }
+  .canvas-specs { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .spec-row { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { font-size: 11px; font-weight: 700; color: var(--text); min-width: 180px; }
+  .spec-val { font-size: 11px; color: var(--text-secondary); font-weight: 300; }
+  .spec-val code {
+    background: var(--off);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: var(--text);
+  }
+
+  /* ── MASK TYPES ── */
+  .mask-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .mask-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .mask-preview { height: 140px; background: var(--off); position: relative; overflow: hidden; }
+  .mask-body { padding: 14px 16px; }
+  .mask-name { font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .mask-desc { font-size: 10px; color: var(--mid); font-weight: 300; line-height: 1.5; }
+  svg.mask-svg { width: 100%; height: 100%; }
+
+  /* ── TEMPLATE INVENTORY ── */
+  .template-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+    background: var(--white);
+  }
+  .template-table th {
+    background: var(--black);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .template-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-weight: 300;
+    color: var(--text-secondary);
+  }
+  .template-table tr:last-child td { border-bottom: none; }
+  .template-table tr:nth-child(even) td { background: var(--off); }
+  .tpl-id { font-family: 'Courier New', monospace; font-size: 10px; font-weight: 700; color: var(--green-dk); background: rgba(0,195,125,0.1); padding: 2px 6px; border-radius: 2px; }
+  .bg-pill {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .bg-black { background: #000; color: #fff; }
+  .bg-white { background: #fff; border: 1px solid #ddd; color: #000; }
+  .bg-green { background: #00C37D; color: #000; }
+
+  /* ── COMPONENT ANATOMY ── */
+  .anatomy-wrap {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    align-items: start;
+  }
+  .anatomy-card {
+    aspect-ratio: 4/5;
+    background: #0C0C0C;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .anatomy-callout {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .callout-line {
+    height: 1px;
+    background: var(--green);
+    opacity: 0.8;
+  }
+  .callout-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .callout-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .anatomy-list { display: flex; flex-direction: column; gap: 0; }
+  .anatomy-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .anatomy-item:last-child { border-bottom: none; }
+  .anat-num {
+    width: 22px;
+    height: 22px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--black);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .anat-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .anat-desc { font-size: 11px; color: var(--text-secondary); font-weight: 300; line-height: 1.5; }
+
+  /* ── LAYER ORDER ── */
+  .layer-stack {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .layer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 40px 180px 1fr 120px;
+    gap: 16px;
+    align-items: center;
+  }
+  .layer-num { font-size: 10px; font-weight: 700; color: var(--mid); letter-spacing: 1px; }
+  .layer-name { font-size: 12px; font-weight: 700; color: var(--text); }
+  .layer-desc { font-size: 11px; color: var(--text-secondary); font-weight: 300; }
+  .layer-type {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-align: center;
+  }
+  .lt-vector { background: rgba(0,195,125,0.1); color: var(--green-dk); }
+  .lt-image  { background: rgba(0,0,0,0.06); color: var(--text); }
+  .lt-text   { background: rgba(0,120,255,0.08); color: #0060CC; }
+  .lt-shape  { background: rgba(255,140,0,0.1); color: #A05000; }
+
+  /* ── DO / DON'T ── */
+  .dos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .do-card, .dont-card {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+  .do-header, .dont-header {
+    padding: 10px 16px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .do-header   { background: rgba(0,195,125,0.1); color: var(--green-dk); border-bottom: 1px solid rgba(0,195,125,0.2); }
+  .dont-header { background: rgba(200,0,50,0.07); color: #8B0020; border-bottom: 1px solid rgba(200,0,50,0.15); }
+  .do-body { padding: 16px 16px; font-size: 11px; font-weight: 300; color: var(--text-secondary); line-height: 1.7; }
+  .do-body strong { font-weight: 700; color: var(--text); }
+
+  /* ── FIGMA NOTES ── */
+  .figma-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .figma-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .figma-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--black);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .figma-icon span { font-size: 16px; line-height: 1; }
+  .figma-card-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .figma-card-desc { font-size: 11px; color: var(--text-secondary); font-weight: 300; line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--black);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 64px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-left { display: flex; align-items: center; gap: 20px; }
+  .footer-logo { display: flex; align-items: center; background: var(--green); padding: 6px 14px; border-radius: 2px; }
+  .footer-logo span { font-family: 'Open Sans'; font-weight: 700; font-size: 11px; color: var(--black); letter-spacing: 2px; }
+  .footer-text { font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 300; }
+  .footer-right { font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── UTILITY ── */
+  .green { color: var(--green); }
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: rgba(0,195,125,0.1);
+    color: var(--green-dk);
+    margin-left: 8px;
+  }
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+  .note {
+    background: rgba(0,195,125,0.06);
+    border-left: 3px solid var(--green);
+    padding: 14px 20px;
+    border-radius: 0 4px 4px 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.6;
+    margin: 24px 0;
+  }
+  .note strong { color: var(--green-dk); font-weight: 700; }
+  table.props { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.props th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--mid); padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.props td { padding: 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; font-weight: 300; color: var(--text-secondary); }
+  table.props td:first-child { font-weight: 700; color: var(--text); min-width: 200px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ COVER ═══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-left">
+    <div class="cherry-logo"><span>CHERRY</span></div>
+    <div class="cover-title">Social Media<br/>Template System</div>
+    <div class="cover-sub">Figma Design Specification</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="label">Document</span><span class="value">Cherry SM Spec v1.0</span></div>
+      <div class="cover-meta-item"><span class="label">Format</span><span class="value">4:5 Ratio (1080 × 1350 px)</span></div>
+      <div class="cover-meta-item"><span class="label">Platforms</span><span class="value">Instagram · LinkedIn · Facebook</span></div>
+      <div class="cover-meta-item"><span class="label">Templates</span><span class="value">12 Variants</span></div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="version-badge">V 1.0</div>
+    <div class="cover-tag">INTERNAL USE ONLY</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CONTENT ═══════════════════════════════ -->
+<div class="page">
+
+  <!-- ── SECTION 1: CANVAS ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Canvas &amp; Grid Specification</span>
+    </div>
+
+    <div class="canvas-diagram">
+      <div class="canvas-viz">
+        <div class="canvas-frame">
+          <!-- Logo zone -->
+          <div class="zone zone-logo" style="top:12px;left:12px;width:56px;height:16px;">LOGO</div>
+          <!-- Photo 2/3 zone -->
+          <div class="zone zone-photo" style="top:4px;left:4px;right:4px;height:152px;">
+            PHOTO ZONE<br/>2/3 variant
+          </div>
+          <!-- Headline zone -->
+          <div class="zone zone-head" style="top:164px;left:12px;right:12px;height:48px;">
+            HEADLINE<br/>≥ 1/3 canvas
+          </div>
+          <!-- Body copy zone -->
+          <div class="zone zone-body" style="top:220px;left:12px;right:12px;height:18px;">
+            BODY COPY
+          </div>
+          <!-- Disclaimer -->
+          <div class="zone zone-disc" style="bottom:6px;left:12px;right:12px;height:10px;">DISCLAIMER</div>
+        </div>
+        <p style="font-size:9px;color:var(--mid);text-align:center;margin-top:8px;letter-spacing:.5px;">Diagram not to scale</p>
+      </div>
+
+      <div class="canvas-specs">
+        <div class="spec-row">
+          <span class="spec-key">Canvas size</span>
+          <span class="spec-val"><code>1080 × 1350 px</code> — native 4:5 ratio</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Aspect ratio</span>
+          <span class="spec-val"><code>4:5</code> — Instagram feed, LinkedIn, Facebook</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Resolution</span>
+          <span class="spec-val"><code>72 dpi</code> screen / <code>150 dpi</code> for print-ready export</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Color mode</span>
+          <span class="spec-val"><code>sRGB</code> — required for social media export</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Safe margin</span>
+          <span class="spec-val"><code>54 px</code> all sides (5% of canvas width)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Gutter</span>
+          <span class="spec-val"><code>32 px</code> between text elements</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Headline zone</span>
+          <span class="spec-val">Minimum <code>33%</code> of canvas height = <code>450 px</code></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Photo zones</span>
+          <span class="spec-val">2/3 image = <code>900 px tall</code> · 1/3 image = <code>450 px tall</code></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Logo placement</span>
+          <span class="spec-val">Top-left at <code>54, 54</code> · Width <code>180–200 px</code></span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Disclaimer</span>
+          <span class="spec-val">Bottom edge, <code>18 px</code> from bottom margin, <code>16–18 px</code> font</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Export format</span>
+          <span class="spec-val"><code>JPG 90%</code> for feed · <code>PNG</code> for transparent overlay variants</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">File naming</span>
+          <span class="spec-val"><code>cherry_sm_{template-id}_{bg}_{date}.jpg</code></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: COLOR ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Color System</span>
+    </div>
+
+    <div class="note"><strong>Usage rule:</strong> Kelly Green appears in exactly 20% of templates. White and Black each account for 40%. This ratio preserves brand recognition — green is used sparingly so it carries visual weight when it appears.</div>
+
+    <div class="token-grid">
+      <div class="token-card">
+        <div class="token-swatch" style="background:#00C37D;"></div>
+        <div class="token-body">
+          <div class="token-name">Kelly Green</div>
+          <div class="token-hex">#00C37D</div>
+          <div class="token-role">Brand primary. Used for logo, CTA buttons, accent stripes, mask borders, and green-base templates.</div>
+          <span class="token-pct" style="background:rgba(0,195,125,0.1);color:#007A4D;">20% of templates</span>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background:#000000;"></div>
+        <div class="token-body">
+          <div class="token-name">Black</div>
+          <div class="token-hex">#000000 / #0C0C0C</div>
+          <div class="token-role">Primary dark background. Creates maximum contrast for white and green type. Conveys premium, authority.</div>
+          <span class="token-pct" style="background:rgba(0,0,0,0.06);color:#333;">40% of templates</span>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background:#FFFFFF;border-top:1px solid #eee;"></div>
+        <div class="token-body">
+          <div class="token-name">White</div>
+          <div class="token-hex">#FFFFFF / #F4F4F2</div>
+          <div class="token-role">Clean, clinical. Communicates clarity and professionalism. Used for professional/clinical-tone templates.</div>
+          <span class="token-pct" style="background:rgba(0,0,0,0.04);color:#555;border:1px solid #ddd;">40% of templates</span>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background:#007A4D;"></div>
+        <div class="token-body">
+          <div class="token-name">Kelly Green Dark</div>
+          <div class="token-hex">#007A4D</div>
+          <div class="token-role">Photo zone overlay on green backgrounds. Depth layer behind image masks.</div>
+          <span class="token-pct" style="background:rgba(0,122,77,0.1);color:#005233;">Accent</span>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background:#F4F4F2;"></div>
+        <div class="token-body">
+          <div class="token-name">Off White</div>
+          <div class="token-hex">#F4F4F2</div>
+          <div class="token-role">Photo placeholder zones on white templates. Subtle differentiation without contrast shock.</div>
+          <span class="token-pct" style="background:rgba(0,0,0,0.04);color:#555;border:1px solid #ddd;">Neutral</span>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-swatch" style="background:rgba(255,255,255,0.28);border:1px dashed #ccc;"></div>
+        <div class="token-body">
+          <div class="token-name">Photo Zone Stroke</div>
+          <div class="token-hex">rgba(255,255,255,0.28)<br/>rgba(0,0,0,0.22)</div>
+          <div class="token-role">Dashed border on all photo placeholder zones. Adapts to background — light on dark, dark on light.</div>
+          <span class="token-pct" style="background:rgba(0,0,0,0.04);color:#555;border:1px solid #ddd;">UI Only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: TYPOGRAPHY ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Typography System</span>
+    </div>
+
+    <div class="note"><strong>Two-typeface system:</strong> Open Sans handles all structural text (headings, body, labels, CTAs, disclaimers). Playfair Display is used selectively as an emotional accent — never for utility text. Both are open-source via Google Fonts.</div>
+
+    <!-- Typeface overview -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px;">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:28px;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Primary Typeface</div>
+        <div style="font-family:'Open Sans',sans-serif;font-size:36px;font-weight:700;color:var(--black);letter-spacing:-0.5px;margin-bottom:4px;">Open Sans</div>
+        <div style="font-size:11px;color:var(--mid);font-weight:300;margin-bottom:16px;">Weights used: 300 Light · 400 Regular · 600 SemiBold · 700 Bold</div>
+        <div style="font-size:10px;color:var(--mid);font-weight:300;line-height:1.6;">Used for: Headlines, subheadings, body copy, CTA labels, disclaimers, ALL CAPS utility labels. The workhorse of the system — clean, legible, clinical.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:28px;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px;">Accent Typeface</div>
+        <div style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:900;font-style:italic;color:var(--black);margin-bottom:4px;">Playfair Display</div>
+        <div style="font-size:11px;color:var(--mid);font-weight:300;margin-bottom:16px;">Weights used: 400 Regular · 700 Bold · 900 Black — all italic</div>
+        <div style="font-size:10px;color:var(--mid);font-weight:300;line-height:1.6;">Used for: Hero words, pull quotes, emotional intro phrases. Never for utility text (no buttons, labels, or disclaimers). Italic-only rule: always italic in this system.</div>
+      </div>
+    </div>
+
+    <!-- Type scale -->
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Playfair Hero</div>
+        <div class="type-spec">Playfair Display<br/>900 Black Italic<br/>108–120 px (canvas)<br/>= ~38–42 pt Figma</div>
+      </div>
+      <div class="type-preview"><span class="pf-hero">Flexible.</span></div>
+      <div class="type-usage"><p>Full headline word or phrase. Used when Playfair replaces Open Sans as the hero element. Max 2–3 words. Always italic. Colors: white on dark, black on green/white.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Open Sans H1</div>
+        <div class="type-spec">Open Sans<br/>700 Bold<br/>90–108 px (canvas)<br/>= ~32–38 pt Figma<br/>Tracking: –20</div>
+      </div>
+      <div class="type-preview"><span class="os-h1">PROVIDERS.</span></div>
+      <div class="type-usage"><p>Primary headline. Usually uppercase or sentence case. Tight letter-spacing. Occupies at least 1/3 of canvas height. Can be split across 2–3 lines.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Playfair Accent</div>
+        <div class="type-spec">Playfair Display<br/>400 Regular Italic<br/>54–72 px (canvas)<br/>= ~19–25 pt Figma</div>
+      </div>
+      <div class="type-preview"><span class="pf-accent">Grow your</span></div>
+      <div class="type-usage"><p>Soft intro phrase above or beside an Open Sans headline. Creates typographic contrast. Always sits in a supporting role — the OS headline is the anchor.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Open Sans H2</div>
+        <div class="type-spec">Open Sans<br/>700 Bold<br/>54–64 px (canvas)<br/>= ~19–22 pt Figma<br/>Tracking: +40</div>
+      </div>
+      <div class="type-preview"><span class="os-h2">INSTANT APPROVAL.</span></div>
+      <div class="type-usage"><p>Secondary headline or supporting statement. Uppercase with expanded tracking. Often used in Kelly Green to create visual hierarchy below the primary headline.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Playfair Pull Quote</div>
+        <div class="type-spec">Playfair Display<br/>400 Italic<br/>38–42 px (canvas)<br/>= ~13–15 pt Figma</div>
+      </div>
+      <div class="type-preview"><span class="pf-pull">"The financing platform<br/>that actually works."</span></div>
+      <div class="type-usage"><p>Pull quotes and testimonial-style copy. Low opacity (30–50%) against background color. Creates texture without competing with headline hierarchy.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Open Sans CTA</div>
+        <div class="type-spec">Open Sans<br/>700 Bold<br/>26–30 px (canvas)<br/>= ~9–10 pt Figma<br/>Tracking: +150</div>
+      </div>
+      <div class="type-preview"><span class="os-caps">APPLY NOW</span></div>
+      <div class="type-usage"><p>CTA button labels. Always all-caps, maximum tracking, 700 weight. White on black button · Black on green button. Button height: 75–80 px canvas = 26–28 pt Figma.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Open Sans Body</div>
+        <div class="type-spec">Open Sans<br/>300 Light<br/>28–32 px (canvas)<br/>= ~10–11 pt Figma<br/>Leading: 150%</div>
+      </div>
+      <div class="type-preview"><span class="os-body">Trusted by 60,000+ providers nationwide.<br/>No hard credit pull. 0% APR options.</span></div>
+      <div class="type-usage"><p>Supporting body copy. Max 2 lines. 300 weight only — creates contrast with the 700 headline. 60–65% opacity on dark backgrounds for hierarchy.</p></div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Open Sans Disclaimer</div>
+        <div class="type-spec">Open Sans<br/>300 Light<br/>18–20 px (canvas)<br/>= ~6–7 pt Figma<br/>Opacity: 25–30%</div>
+      </div>
+      <div class="type-preview"><span class="os-disc">*Subject to credit approval. Terms &amp; conditions apply. Not available in all states.</span></div>
+      <div class="type-usage"><p>Legal disclaimer. Always bottom of canvas, within safe margin. Low opacity (25–30%). Never larger than body copy. Required on every template.</p></div>
+    </div>
+
+    <!-- Pairing examples -->
+    <div style="margin-top:32px;margin-bottom:16px;font-size:12px;font-weight:700;color:var(--text);letter-spacing:.5px;">TYPE PAIRING EXAMPLES</div>
+    <div class="pairing-grid">
+      <div class="pairing-card">
+        <div class="pairing-preview" style="background:#000;">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:900;font-style:italic;color:#fff;line-height:1;">Same-Day</div>
+          <div style="font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:#00C37D;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">FUNDING.</div>
+        </div>
+        <div class="pairing-label">Playfair Hero + OS H2 green</div>
+      </div>
+      <div class="pairing-card">
+        <div class="pairing-preview" style="background:#fff;">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-style:italic;color:#444;margin-bottom:6px;">Grow your</div>
+          <div style="font-family:'Open Sans',sans-serif;font-size:28px;font-weight:700;color:#000;letter-spacing:-0.5px;line-height:1.1;">PRACTICE.</div>
+        </div>
+        <div class="pairing-label">PF intro phrase + OS H1 black</div>
+      </div>
+      <div class="pairing-card">
+        <div class="pairing-preview" style="background:#00C37D;">
+          <div style="font-family:'Open Sans',sans-serif;font-size:30px;font-weight:700;color:#000;letter-spacing:-0.5px;line-height:1.1;">60-</div>
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:900;font-style:italic;color:#000;line-height:1.1;">Second</div>
+          <div style="font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;color:#000;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">APPROVAL.</div>
+        </div>
+        <div class="pairing-label">OS num + PF word + OS caps on green</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: MASK TYPES ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Photo Mask Types</span>
+    </div>
+
+    <div class="mask-grid">
+      <div class="mask-card">
+        <div class="mask-preview">
+          <svg class="mask-svg" viewBox="0 0 200 140">
+            <rect width="200" height="140" fill="#1a1a1a"/>
+            <polygon points="0,0 200,0 200,95 0,108" fill="#2a2a2a"/>
+            <polygon points="0,108 200,95 200,102 0,115" fill="#00C37D" opacity=".8"/>
+            <text x="100" y="55" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.4)" letter-spacing="2">PHOTO ZONE</text>
+          </svg>
+        </div>
+        <div class="mask-body">
+          <div class="mask-name">Diagonal Polygon</div>
+          <div class="mask-desc">Angled cut using polygon clip-path. Figma: Boolean subtract or polygon mask. 10–15° angle. Green accent stripe along cut edge.</div>
+        </div>
+      </div>
+      <div class="mask-card">
+        <div class="mask-preview">
+          <svg class="mask-svg" viewBox="0 0 200 140">
+            <rect width="200" height="140" fill="#F4F4F2"/>
+            <path d="M60,0 L200,0 L200,140 Q120,130 60,90 Q10,55 60,0Z" fill="#DEDED8"/>
+            <text x="140" y="72" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="9" fill="rgba(0,0,0,0.3)" letter-spacing="2">PHOTO</text>
+            <path d="M60,0 L200,0 L200,140 Q120,130 60,90 Q10,55 60,0Z" fill="none" stroke="#00C37D" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="mask-body">
+          <div class="mask-name">Curved / Arc Mask</div>
+          <div class="mask-desc">Bezier curve clip-path for organic feel. Figma: Use pen tool with curve handles. Green stroke on curve boundary. Most versatile mask.</div>
+        </div>
+      </div>
+      <div class="mask-card">
+        <div class="mask-preview">
+          <svg class="mask-svg" viewBox="0 0 200 140">
+            <rect width="200" height="140" fill="#0C0C0C"/>
+            <circle cx="100" cy="60" r="48" fill="#1e1e1e"/>
+            <circle cx="100" cy="60" r="48" fill="none" stroke="#00C37D" stroke-width="1.5"/>
+            <text x="100" y="64" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="8" fill="rgba(255,255,255,0.4)" letter-spacing="1.5">PHOTO</text>
+          </svg>
+        </div>
+        <div class="mask-body">
+          <div class="mask-name">Circle Crop</div>
+          <div class="mask-desc">Portrait circular clip. Figma: ellipse mask with image fill. Green 2px stroke border required. Use for headshot/portrait templates.</div>
+        </div>
+      </div>
+      <div class="mask-card">
+        <div class="mask-preview">
+          <svg class="mask-svg" viewBox="0 0 200 140">
+            <rect width="200" height="140" fill="#F4F4F2"/>
+            <rect x="0" y="0" width="200" height="90" fill="#DEDED8"/>
+            <rect x="0" y="88" width="200" height="3" fill="#00C37D"/>
+            <text x="100" y="48" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="9" fill="rgba(0,0,0,0.3)" letter-spacing="2">PHOTO ZONE</text>
+          </svg>
+        </div>
+        <div class="mask-body">
+          <div class="mask-name">Hard Horizontal Split</div>
+          <div class="mask-desc">Straight rectangular cut at 2/3 or 1/3 height. Figma: rectangle frame. Green 3–4px rule divider. Cleanest, most formal layout.</div>
+        </div>
+      </div>
+      <div class="mask-card">
+        <div class="mask-preview">
+          <svg class="mask-svg" viewBox="0 0 200 140">
+            <rect width="200" height="140" fill="#0C0C0C"/>
+            <rect x="0" y="0" width="58" height="140" fill="#1e1e1e"/>
+            <rect x="58" y="0" width="2" height="140" fill="#00C37D" opacity=".8"/>
+            <text x="29" y="72" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="8" fill="rgba(255,255,255,0.35)" letter-spacing="1.2">PHOTO</text>
+          </svg>
+        </div>
+        <div class="mask-body">
+          <div class="mask-name">Vertical Column</div>
+          <div class="mask-desc">Side portrait strip (left or right). Figma: rectangle mask, 1/3 canvas width. Green vertical accent bar at split. Good for professional headshots.</div>
+        </div>
+      </div>
+      <div class="mask-card">
+        <div class="mask-preview">
+          <svg class="mask-svg" viewBox="0 0 200 140">
+            <rect width="200" height="140" fill="#0C0C0C"/>
+            <circle cx="60" cy="60" r="38" fill="#1e1e1e" stroke="#00C37D" stroke-width="1.5"/>
+            <circle cx="140" cy="60" r="38" fill="#1e1e1e" stroke="#00C37D" stroke-width="1.5"/>
+            <text x="60" y="64" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="7" fill="rgba(255,255,255,0.35)" letter-spacing="1">PHOTO</text>
+            <text x="140" y="64" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="7" fill="rgba(255,255,255,0.35)" letter-spacing="1">PHOTO</text>
+          </svg>
+        </div>
+        <div class="mask-body">
+          <div class="mask-name">Dual Circle</div>
+          <div class="mask-desc">Two circular portraits side-by-side. For provider + patient narratives, testimonials, or team posts. Each circle: 240px Figma frame.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: TEMPLATE INVENTORY ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Template Inventory</span>
+    </div>
+
+    <table class="template-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Template Name</th>
+          <th>Background</th>
+          <th>Image Ratio</th>
+          <th>Mask Type</th>
+          <th>Headline Type</th>
+          <th>Playfair Role</th>
+          <th>Primary CTA Copy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tpl-id">SM-01</span></td>
+          <td>Diagonal 2/3</td>
+          <td><span class="bg-pill bg-black">Black</span></td>
+          <td>2/3</td>
+          <td>Diagonal polygon</td>
+          <td>Open Sans 700</td>
+          <td>Hero italic headline</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-02</span></td>
+          <td>Curved Right 2/3</td>
+          <td><span class="bg-pill bg-white">White</span></td>
+          <td>2/3</td>
+          <td>Curved arc</td>
+          <td>Playfair 900 Italic</td>
+          <td>Full hero</td>
+          <td>APPLY NOW</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-03</span></td>
+          <td>Bottom Strip 1/3</td>
+          <td><span class="bg-pill bg-green">Green</span></td>
+          <td>1/3</td>
+          <td>Horizontal split</td>
+          <td>Playfair 900</td>
+          <td>Full hero</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-04</span></td>
+          <td>Portrait Column</td>
+          <td><span class="bg-pill bg-black">Black</span></td>
+          <td>1/3</td>
+          <td>Vertical column</td>
+          <td>Open Sans 700</td>
+          <td>Intro phrase</td>
+          <td>GET STARTED</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-05</span></td>
+          <td>Angled Corner 1/3</td>
+          <td><span class="bg-pill bg-white">White</span></td>
+          <td>1/3</td>
+          <td>Diagonal polygon</td>
+          <td>Open Sans 700</td>
+          <td>Pull quote</td>
+          <td>LEARN MORE</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-06</span></td>
+          <td>Wave Top 2/3</td>
+          <td><span class="bg-pill bg-black">Black</span></td>
+          <td>2/3</td>
+          <td>Curved wave</td>
+          <td>Playfair 900 Italic</td>
+          <td>Full hero</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-07</span></td>
+          <td>Hard Split 2/3</td>
+          <td><span class="bg-pill bg-white">White</span></td>
+          <td>2/3</td>
+          <td>Horizontal split</td>
+          <td>Open Sans 700</td>
+          <td>Inline italic accent</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-08</span></td>
+          <td>Circle Portrait</td>
+          <td><span class="bg-pill bg-green">Green</span></td>
+          <td>1/3</td>
+          <td>Circle crop</td>
+          <td>Playfair 900 Italic</td>
+          <td>Full hero</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-09</span></td>
+          <td>Left Diagonal 2/3</td>
+          <td><span class="bg-pill bg-black">Black</span></td>
+          <td>2/3</td>
+          <td>Diagonal polygon</td>
+          <td>Open Sans 700 (stats)</td>
+          <td>Stat descriptor</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-10</span></td>
+          <td>Wave Mask Serif</td>
+          <td><span class="bg-pill bg-white">White</span></td>
+          <td>2/3</td>
+          <td>Curved wave</td>
+          <td>Playfair 900 Italic</td>
+          <td>Full hero</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-11</span></td>
+          <td>Green Angle 2/3</td>
+          <td><span class="bg-pill bg-green">Green</span></td>
+          <td>2/3</td>
+          <td>Diagonal polygon</td>
+          <td>Open Sans 700</td>
+          <td>Intro phrase</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="tpl-id">SM-12</span></td>
+          <td>Dual Circle</td>
+          <td><span class="bg-pill bg-black">Black</span></td>
+          <td>1/3</td>
+          <td>Dual circle</td>
+          <td>Playfair 900 Italic</td>
+          <td>Full hero + pull quote</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 6: LAYER ORDER ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Figma Layer Order</span>
+    </div>
+
+    <div class="note"><strong>Critical:</strong> All layers are named exactly as shown. Use auto-layout frames for text zones so copy can be updated without repositioning. The photo zone is always a <code>Frame</code> with clip content enabled, not a rectangle with image fill.</div>
+
+    <div class="layer-stack">
+      <div class="layer" style="background:#fafafa;">
+        <span class="layer-num">01</span>
+        <span class="layer-name">Background Fill</span>
+        <span class="layer-desc">Solid color rectangle — full canvas. #000, #FFF, or #00C37D depending on variant.</span>
+        <span class="layer-type lt-shape">Shape</span>
+      </div>
+      <div class="layer">
+        <span class="layer-num">02</span>
+        <span class="layer-name">Photo Zone Frame</span>
+        <span class="layer-desc">Frame with clip content ON. Contains the masked image. Set fill to placeholder gray (#CCCCCC) until image is placed.</span>
+        <span class="layer-type lt-image">Image</span>
+      </div>
+      <div class="layer" style="background:#fafafa;">
+        <span class="layer-num">03</span>
+        <span class="layer-name">Photo Zone Overlay</span>
+        <span class="layer-desc">Color overlay on image for readability — #000 at 15–35% opacity or brand color tint. Matches background color.</span>
+        <span class="layer-type lt-shape">Shape</span>
+      </div>
+      <div class="layer">
+        <span class="layer-num">04</span>
+        <span class="layer-name">Mask Shape / Stripe</span>
+        <span class="layer-desc">Background color polygon or curved shape that bleeds over the photo edge. Green accent stripe where applicable.</span>
+        <span class="layer-type lt-vector">Vector</span>
+      </div>
+      <div class="layer" style="background:#fafafa;">
+        <span class="layer-num">05</span>
+        <span class="layer-name">Logo Lockup</span>
+        <span class="layer-desc">Cherry wordmark component. Always top-left at X:54, Y:54. Use component instance — never flatten.</span>
+        <span class="layer-type lt-vector">Vector</span>
+      </div>
+      <div class="layer">
+        <span class="layer-num">06</span>
+        <span class="layer-name">Headline Text</span>
+        <span class="layer-desc">Auto-layout frame. Open Sans 700 or Playfair 900 Italic. Min height: 33% of canvas (450px). Color per spec.</span>
+        <span class="layer-type lt-text">Text</span>
+      </div>
+      <div class="layer" style="background:#fafafa;">
+        <span class="layer-num">07</span>
+        <span class="layer-name">Accent Type</span>
+        <span class="layer-desc">Playfair italic accent phrase or secondary Open Sans H2. Sits above or below headline depending on layout.</span>
+        <span class="layer-type lt-text">Text</span>
+      </div>
+      <div class="layer">
+        <span class="layer-num">08</span>
+        <span class="layer-name">Body Copy</span>
+        <span class="layer-desc">Open Sans 300, max 2 lines. 60–65% opacity on dark. Full opacity on light. Auto-layout, left-aligned.</span>
+        <span class="layer-type lt-text">Text</span>
+      </div>
+      <div class="layer" style="background:#fafafa;">
+        <span class="layer-num">09</span>
+        <span class="layer-name">CTA Button</span>
+        <span class="layer-desc">Component. 4px radius. Padding: 20px H, 12px V. Open Sans 700, all-caps, +150 tracking. Present on 4 templates.</span>
+        <span class="layer-type lt-vector">Vector</span>
+      </div>
+      <div class="layer">
+        <span class="layer-num">10</span>
+        <span class="layer-name">Divider Line</span>
+        <span class="layer-desc">0.5px stroke, brand or neutral color, 60% opacity. Used to separate headline from body copy zone.</span>
+        <span class="layer-type lt-shape">Shape</span>
+      </div>
+      <div class="layer" style="background:#fafafa;">
+        <span class="layer-num">11</span>
+        <span class="layer-name">Disclaimer</span>
+        <span class="layer-desc">Open Sans 300, 16–18px Figma, 25–30% opacity. Pinned to bottom of auto-layout container. Required on all templates.</span>
+        <span class="layer-type lt-text">Text</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7: DO / DON'T ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Design Rules — Do &amp; Don't</span>
+    </div>
+
+    <div class="dos-grid">
+      <div class="do-card">
+        <div class="do-header">✓ Do</div>
+        <div class="do-body">
+          <strong>Use Playfair selectively.</strong> One serif moment per template — either as the hero word or an intro phrase, never both in the same layout.<br/><br/>
+          <strong>Keep headlines tight.</strong> Letter-spacing on Open Sans 700 should be –10 to –20. Loose tracking on bold sans looks dated.<br/><br/>
+          <strong>Maintain 1/3 headline rule.</strong> The headline zone must occupy at minimum 33% of the total canvas height — even when using 2/3 image variants.<br/><br/>
+          <strong>Use business-tone imagery.</strong> Photos should convey professionalism, collaboration, or cleanliness. Think: confident eye contact, clean clinical environments, handshakes, paperwork signing.<br/><br/>
+          <strong>Include disclaimer on every export.</strong> Every template must have the disclaimer text visible — this is a compliance requirement, not optional.<br/><br/>
+          <strong>Apply image overlay.</strong> Place a dark overlay (15–35% opacity) over all photos for text legibility and brand consistency.
+        </div>
+      </div>
+      <div class="dont-card">
+        <div class="dont-header">✗ Don't</div>
+        <div class="do-body">
+          <strong>Don't use Playfair for utility text.</strong> No Playfair on buttons, labels, disclaimers, or uppercase caps text. It's an emotion-first typeface — restrict to headlines and quotes only.<br/><br/>
+          <strong>Don't use Cherry Red in these templates.</strong> Cherry Red (#CC1380) is a semantic/error color in the brand system. It has no role in social media templates — never use it here.<br/><br/>
+          <strong>Don't scale the logo.</strong> The Cherry wordmark must always appear at its defined proportions. Minimum width: 150px Figma (≈400px canvas). Never stretch or restyle.<br/><br/>
+          <strong>Don't use more than 3 type styles per template.</strong> Typical pattern: OS Bold headline + PF italic accent + OS Light body. Adding more creates hierarchy confusion.<br/><br/>
+          <strong>Don't use lifestyle or aspirational imagery.</strong> Avoid beach scenes, generic happiness, or stock photo clichés. The tone is professional, medical, and trustworthy.<br/><br/>
+          <strong>Don't omit the green accent.</strong> Every template should have at least one touch of #00C37D — stripe, logo bg, CTA, or type — even on black and white base templates.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8: FIGMA SETUP NOTES ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">Figma File Setup &amp; Component Notes</span>
+    </div>
+
+    <div class="figma-grid">
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Fr</span></div>
+        <div class="figma-card-title">Frame Setup</div>
+        <div class="figma-card-desc">Create frames at <strong>1080 × 1350 px</strong>. Enable clip content. Use auto-layout for text zones. Each template = one top-level frame named <code>cherry/sm/{id}</code>.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Cp</span></div>
+        <div class="figma-card-title">Component Structure</div>
+        <div class="figma-card-desc">Create components for: Cherry Logo, CTA Button (black + green variants), Disclaimer Text, Photo Zone placeholder. Use variants for color switches.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Ty</span></div>
+        <div class="figma-card-title">Text Styles</div>
+        <div class="figma-card-desc">Define shared text styles in Figma for each role in Section 03. Name format: <code>Cherry/OS/H1</code>, <code>Cherry/PF/Hero</code>, <code>Cherry/OS/Disclaimer</code>.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Co</span></div>
+        <div class="figma-card-title">Color Styles</div>
+        <div class="figma-card-desc">Register all colors as Figma styles: <code>Cherry/Green</code> (#00C37D), <code>Cherry/Black</code> (#000), <code>Cherry/White</code> (#FFF), <code>Cherry/GreenDark</code> (#007A4D).</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Mk</span></div>
+        <div class="figma-card-title">Masks &amp; Clips</div>
+        <div class="figma-card-desc">Use Figma's boolean operations or clip masks. For diagonal/curved shapes: draw the polygon with the pen tool, then use it as a clip mask on the photo frame. Never flatten the mask.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Ex</span></div>
+        <div class="figma-card-title">Export Settings</div>
+        <div class="figma-card-desc">Export preset: <strong>JPG at 2×</strong> (outputs 2160 × 2700 px). Use <code>Suffix: @2x</code>. For organic posts: JPG 90%. For paid ads: PNG for lossless quality. Never export at 1×.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Gr</span></div>
+        <div class="figma-card-title">Grid Setup</div>
+        <div class="figma-card-desc">Apply a layout grid: Columns: 12, Margin: 54px, Gutter: 32px. Add a row grid at 54px margin. This shows the safe zone visually while editing.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Pg</span></div>
+        <div class="figma-card-title">File Pages</div>
+        <div class="figma-card-desc">Recommended page structure: <strong>Cover</strong> → <strong>Tokens</strong> → <strong>Components</strong> → <strong>Templates/Black</strong> → <strong>Templates/White</strong> → <strong>Templates/Green</strong> → <strong>Archive</strong>.</div>
+      </div>
+      <div class="figma-card">
+        <div class="figma-icon"><span style="color:#00C37D;font-weight:700;font-size:14px;font-family:monospace;">Fnt</span></div>
+        <div class="figma-card-title">Font Installation</div>
+        <div class="figma-card-desc">Both typefaces are free via Google Fonts. Install locally via <strong>Figma Font Helper</strong> or use Figma's built-in Google Fonts integration. Required weights: Open Sans 300/400/600/700 · Playfair Display 400/700/900 Italic.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<div class="footer">
+  <div class="footer-left">
+    <div class="footer-logo"><span>CHERRY</span></div>
+    <div class="footer-text">Social Media Template System — Figma Specification v1.0 · Internal use only · withcherry.com</div>
+  </div>
+  <div class="footer-right">12 Templates · 4:5 Ratio · 1080 × 1350 px</div>
+</div>
+
+</body>
+</html>
